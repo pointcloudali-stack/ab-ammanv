@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amman Vision — Dashboards</title>
+  <link rel="stylesheet" href="css/launcher.css">
+</head>
+<body>
+  <nav id="tabs">
+    <button class="on" data-target="leads">لوحة تحكم المهتمين بالعقارات</button>
+    <button data-target="rental">نظام إدارة الإيجارات والمتابعة المالية</button>
+  </nav>
+  <main>
+    <iframe id="leads" class="on" title="Leads dashboard" data-src="leads-dashboard/index.html"></iframe>
+    <iframe id="rental" title="Rental system" data-src="rental-system/index.html"></iframe>
+  </main>
+  <script src="js/launcher.js"></script>
+</body>
+</html>

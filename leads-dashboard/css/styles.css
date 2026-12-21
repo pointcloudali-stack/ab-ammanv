@@ -1,0 +1,44 @@
+/* Amman Vision - Leads Dashboard - custom styles (Tailwind utilities are loaded from the CDN) */
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f8f9fc;
+}
+/* Amman Vision Brand Gradient */
+.av-gradient {
+    background: linear-gradient(135deg, #0b5b6e 0%, #3f5a9f 40%, #6b458c 70%, #7d2250 100%);
+}
+.av-gradient-soft {
+    background: linear-gradient(135deg, rgba(11,91,110,0.06) 0%, rgba(63,90,159,0.05) 40%, rgba(107,69,140,0.05) 70%, rgba(125,34,80,0.07) 100%);
+}
+.av-border-top {
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, #0b5b6e, #3f5a9f, #6b458c, #7d2250) 1;
+}
+.tab-active {
+    background: linear-gradient(135deg, #0b5b6e 0%, #3f5a9f 45%, #6b458c 80%, #7d2250 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(107, 69, 140, 0.28);
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f3f8;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6b458c;
+}
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.92); }
+}
+.pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+}

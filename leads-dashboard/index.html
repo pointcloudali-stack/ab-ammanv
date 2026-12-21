@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المهتمين بالعقارات | رؤية عمّان للاستثمار والتطوير</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Brand Ribbon -->
+    <div class="av-gradient h-1.5 w-full"></div>
+
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+                <!-- Amman Vision Logo & Identity -->
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5" dir="ltr">
+                        <!-- Circular Amman Vision Logo (SVG matching AVID-ENG-S.jpg) -->
+                        <div class="shrink-0">
+                            <svg class="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-sm" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amman Vision Logo">
+                                <defs>
+                                    <linearGradient id="avCircleGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                                        <stop offset="0%" stop-color="#0b5b6e"/>
+                                        <stop offset="32%" stop-color="#1e4d7a"/>
+                                        <stop offset="56%" stop-color="#3f5a9f"/>
+                                        <stop offset="78%" stop-color="#6b458c"/>
+                                        <stop offset="100%" stop-color="#7d2250"/>
+                                    </linearGradient>
+                                    <clipPath id="avCircleClip">
+                                        <circle cx="60" cy="60" r="56"/>
+                                    </clipPath>
+                                </defs>
+                                <g clip-path="url(#avCircleClip)">
+                                    <!-- Main gradient circle background -->
+                                    <rect x="0" y="0" width="120" height="120" fill="url(#avCircleGrad)"/>
+                                    <!-- Amman Skyline Silhouette -->
+                                    <g fill="#0e3b55" opacity="0.58">
+                                        <rect x="10" y="34" width="10" height="24"/>
+                                        <rect x="22" y="25" width="9" height="33"/>
+                                        <path d="M35 58 L35 28 Q41 18 47 28 L47 58 Z"/>
+                                        <rect x="50" y="22" width="10" height="36" rx="2"/>
+                                        <path d="M64 58 L64 26 L70 15 L76 26 L76 58 Z"/>
+                                        <rect x="80" y="27" width="8" height="31"/>
+                                        <path d="M92 58 L92 22 L101 25 L101 58 Z"/>
+                                        <rect x="104" y="33" width="10" height="25"/>
+                                    </g>
+                                    <!-- Subtle horizon glow behind text -->
+                                    <rect x="0" y="45" width="120" height="75" fill="url(#avCircleGrad)" opacity="0.35"/>
+                                    <!-- Stylized Arabic Wordmark: عمّان -->
+                                    <g fill="#ffffff">
+                                        <!-- Main sweeping letter forms -->
+                                        <text x="60" y="84" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="44" letter-spacing="-1">عمّان</text>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <!-- Text Brandmark -->
+                        <div class="text-left leading-tight">
+                            <div class="font-inter font-extrabold text-slate-900 text-lg sm:text-xl tracking-tight">Amman Vision</div>
+                            <div class="font-inter font-medium text-slate-700 text-xs sm:text-sm">Investment &amp; Development</div>
+                            <div class="font-inter font-medium text-[#7d2250] text-[11px] sm:text-xs tracking-wide mt-0.5">We Develop Together...</div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Auto-Save Pill -->
+                    <div id="autosave-indicator-mobile" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                        <span>محفوظ تلقائياً</span>
+                    </div>
+                </div>
+
+                <!-- Header Right: Auto-Save Indicator + Actions -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Desktop Auto-Save Status Indicator -->
+                    <div id="autosave-indicator" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200/80 text-emerald-800 text-xs font-bold transition-all duration-300" title="جميع التعديلات تُحفظ تلقائياً في متصفحك">
+                        <span id="autosave-dot" class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                        <span id="autosave-text">● محفوظ تلقائياً</span>
+                        <span id="autosave-time" class="text-[11px] font-semibold text-emerald-600/90 border-r border-emerald-200 pr-2 mr-0.5"></span>
+                    </div>
+
+                    <button onclick="openBulkWhatsAppModal()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>واتساب للجميع</span>
+                    </button>
+                    <button onclick="openLeadModal()" class="inline-flex items-center gap-2 bg-[#3f5a9f] hover:bg-[#324a87] text-white px-3.5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm cursor-pointer">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>إضافة مهتم</span>
+                    </button>
+                    <button onclick="openPlotModal()" class="inline-flex items-center gap-2 av-gradient hover:opacity-95 text-white px-3.5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm cursor-pointer">
+                        <i data-lucide="map-pin-plus" class="w-4 h-4"></i>
+                        <span>إضافة قطعة</span>
+                    </button>
+                    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0b5b6e] border border-[#0b5b6e]/25 px-3 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer" title="تصدير البيانات إلى CSV">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">تصدير CSV</span>
+                    </button>
+                    <button onclick="openConfirmModal('reset')" class="inline-flex items-center gap-2 bg-white hover:bg-[#7d2250]/5 text-slate-600 hover:text-[#7d2250] border border-slate-200 hover:border-[#7d2250]/30 px-3 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer" title="استعادة البيانات الأصلية من الإكسل FINAL.xlsx">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">استعادة البيانات</span>
+                    </button>
+                    <button id="auth-btn" onclick="handleAuthButtonClick()" class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-bold border transition cursor-pointer bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100" title="تسجيل الدخول / الخروج (مشترك مع نظام الإيجارات)">
+                        <span id="auth-btn-icon">🔒</span>
+                        <span id="auth-btn-text" class="hidden md:inline">تسجيل الدخول</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 space-y-6">
+
+        <!-- Ready WhatsApp Message Card -->
+        <section class="av-gradient-soft rounded-2xl p-5 border border-[#6b458c]/20 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-start gap-5">
+                <div class="flex-1 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                                <i data-lucide="message-square-text" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-900">رسالة الواتساب الجاهزة (WhatsApp Broadcast)</h2>
+                                <p class="text-xs text-slate-600">تُرفق تلقائياً مع جميع أزرار الواتساب الفردية وقائمة الإرسال الجماعي — أي تعديل يُحفظ تلقائياً</p>
+                            </div>
+                        </div>
+                        <button onclick="resetWhatsAppMessage()" class="text-xs font-bold text-[#6b458c] hover:text-[#7d2250] inline-flex items-center gap-1 transition cursor-pointer" title="استعادة النص الافتراضي">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>النص الافتراضي</span>
+                        </button>
+                    </div>
+                    <textarea id="wa-message-input" oninput="saveWhatsAppMessage()" rows="4" class="w-full px-4 py-3 rounded-xl border border-[#6b458c]/25 bg-white text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6b458c]/40 focus:border-[#6b458c] resize-y" placeholder="اكتب نص رسالة الواتساب هنا..."></textarea>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:w-64 shrink-0 lg:pt-12">
+                    <button onclick="openBulkWhatsAppModal()" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>إرسال عبر واتساب للجميع</span>
+                    </button>
+                    <button onclick="copyWhatsAppMessage()" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#3f5a9f]/5 text-[#3f5a9f] border border-[#3f5a9f]/30 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>نسخ النص</span>
+                    </button>
+                    <button onclick="copyAllPhones()" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#0b5b6e]/5 text-[#0b5b6e] border border-[#0b5b6e]/30 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer" title="نسخ جميع الأرقام بصيغة 962... مفصولة بفواصل">
+                        <i data-lucide="phone-forwarded" class="w-4 h-4"></i>
+                        <span>نسخ جميع الأرقام (962...)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Summary Cards (Themed with Logo Colors) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1: Teal (#0b5b6e) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center justify-between border-r-4 border-r-[#0b5b6e]">
+                <div>
+                    <p class="text-xs font-bold text-slate-500 mb-1">إجمالي المهتمين</p>
+                    <h3 id="kpi-total-leads" class="text-3xl font-extrabold text-[#0b5b6e]">0</h3>
+                    <p class="text-xs text-emerald-600 font-semibold mt-1">محفوظ تلقائياً في النظام</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#0b5b6e]/10 text-[#0b5b6e] flex items-center justify-center">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- KPI 2: Royal Blue (#3f5a9f) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center justify-between border-r-4 border-r-[#3f5a9f]">
+                <div>
+                    <p class="text-xs font-bold text-slate-500 mb-1">عدد القطع والمواقع</p>
+                    <h3 id="kpi-total-plots" class="text-3xl font-extrabold text-[#3f5a9f]">0</h3>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">مواقع محددة بخرائط جوجل</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#3f5a9f]/10 text-[#3f5a9f] flex items-center justify-center">
+                    <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- KPI 3: Purple (#6b458c) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center justify-between border-r-4 border-r-[#6b458c]">
+                <div>
+                    <p class="text-xs font-bold text-slate-500 mb-1">مهتمون بالقطع المحددة</p>
+                    <div class="flex items-baseline gap-2">
+                        <h3 id="kpi-plot-leads" class="text-3xl font-extrabold text-[#6b458c]">0</h3>
+                        <span id="kpi-plot-pct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#6b458c]/10 text-[#6b458c]">0%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">مرتبطين بأرقام قطع</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#6b458c]/10 text-[#6b458c] flex items-center justify-center">
+                    <i data-lucide="target" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- KPI 4: Burgundy (#7d2250) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center justify-between border-r-4 border-r-[#7d2250]">
+                <div>
+                    <p class="text-xs font-bold text-slate-500 mb-1">مهتمون بمناطق متعددة</p>
+                    <div class="flex items-baseline gap-2">
+                        <h3 id="kpi-multi-leads" class="text-3xl font-extrabold text-[#7d2250]">0</h3>
+                        <span id="kpi-multi-pct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#7d2250]/10 text-[#7d2250]">0%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">طلبات عامة / مناطق متنوعة</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#7d2250]/10 text-[#7d2250] flex items-center justify-center">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">توزيع المهتمين حسب القطع والمواقع</h2>
+                        <p class="text-xs text-slate-500">عدد المهتمين لكل قطعة مقارنة بالمناطق المتعددة (تحديث فوري)</p>
+                    </div>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="mb-4">
+                    <h2 class="text-base font-extrabold text-slate-900">نسب الاهتمام</h2>
+                    <p class="text-xs text-slate-500">توزيع النسبة المئوية بألوان رؤية عمّان</p>
+                </div>
+                <div class="relative h-64 w-full flex items-center justify-center">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-xs">
+            <button onclick="switchTab('plots')" id="tab-btn-plots" class="tab-active flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>المواقع والقطع</span>
+                <span id="badge-plots-count" class="text-xs px-2 py-0.5 rounded-full bg-white/25">6</span>
+            </button>
+            <button onclick="switchTab('all')" id="tab-btn-all" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                <span>جميع المهتمين</span>
+                <span id="badge-all-count" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">30</span>
+            </button>
+            <button onclick="switchTab('multi')" id="tab-btn-multi" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>مهتمو المناطق المتعددة</span>
+                <span id="badge-multi-count" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">12</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: Plots & Locations Grid -->
+        <section id="view-plots" class="space-y-4">
+            <div id="plots-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 2: All Leads Table -->
+        <section id="view-all" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <!-- Search & Filter Bar -->
+                <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-all" oninput="renderAllLeadsTable()" placeholder="ابحث بالاسم، رقم الهاتف، رقم القطعة، المنطقة، أو الملاحظات..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                    </div>
+                    <select id="filter-all-plot" onchange="renderAllLeadsTable()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                        <option value="all">جميع المواقع والفئات</option>
+                        <option value="multi">مناطق متعددة فقط</option>
+                        <optgroup label="القطع المحددة" id="filter-plots-optgroup"></optgroup>
+                    </select>
+                </div>
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-500">
+                                <th class="px-4 py-3.5">#</th>
+                                <th class="px-4 py-3.5">الاسم</th>
+                                <th class="px-4 py-3.5">رقم الهاتف</th>
+                                <th class="px-4 py-3.5">الموقع / المنطقة</th>
+                                <th class="px-4 py-3.5">الملاحظات</th>
+                                <th class="px-4 py-3.5">خرائط جوجل</th>
+                                <th class="px-4 py-3.5 text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-leads-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Multi-Area Leads View -->
+        <section id="view-multi" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2" id="multi-area-filters">
+                    <!-- Dynamic area chips -->
+                </div>
+                <button onclick="openLeadModal(null, 'multi')" class="shrink-0 inline-flex items-center gap-2 bg-[#7d2250] hover:bg-[#64193f] text-white px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>إضافة مهتم بمنطقة متعددة</span>
+                </button>
+            </div>
+            <div id="multi-leads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>© 2026 لوحة تحكم المهتمين بالعقارات — <strong class="text-[#0b5b6e]">شركة رؤية عمّان للاستثمار والتطوير (Amman Vision)</strong></span>
+            <span class="text-[#7d2250] font-semibold" dir="ltr">We Develop Together... • AMMANVISION.JO</span>
+        </div>
+    </footer>
+
+    <!-- Modal: Add / Edit Lead -->
+    <div id="lead-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="av-gradient h-1 w-full"></div>
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 id="lead-modal-title" class="text-lg font-extrabold text-slate-900">إضافة مهتم جديد</h3>
+                <button onclick="closeLeadModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="saveLeadForm(event)" class="p-6 space-y-4">
+                <input type="hidden" id="lead-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل *</label>
+                    <input type="text" id="lead-name" required placeholder="مثال: أحمد العلي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم الهاتف</label>
+                    <input type="text" id="lead-phone" dir="ltr" placeholder="079XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-right font-mono focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">القطعة / الفئة *</label>
+                    <select id="lead-plot" onchange="toggleLeadAreaField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div id="lead-area-container" class="hidden">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">المنطقة المطلوبة *</label>
+                    <input type="text" id="lead-area" placeholder="مثال: شفا بدران، دابوق، عمان..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f5a9f]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">ملاحظات (اختياري)</label>
+                    <textarea id="lead-notes" rows="2" placeholder="أضف أي ملاحظات حول تواصل أو اهتمام العميل..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f5a9f] resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLeadModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl av-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm cursor-pointer">حفظ البيانات تلقائياً</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Plot -->
+    <div id="plot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto">
+            <div class="av-gradient h-1 w-full"></div>
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 id="plot-modal-title" class="text-lg font-extrabold text-slate-900">إضافة قطعة / موقع جديد</h3>
+                <button onclick="closePlotModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="savePlotForm(event)" class="p-6 space-y-4">
+                <input type="hidden" id="plot-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم القطعة *</label>
+                    <input type="text" id="plot-number" required placeholder="مثال: 1810" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b5b6e]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">المنطقة *</label>
+                    <input type="text" id="plot-area" required placeholder="مثال: دير غبار" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b5b6e]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رابط خرائط جوجل (Google Maps)</label>
+                    <input type="url" id="plot-map" dir="ltr" placeholder="https://maps.app.goo.gl/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:ring-2 focus:ring-[#0b5b6e]">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-700">صور القطعة <span id="plot-images-count" class="text-slate-400 font-normal"></span></label>
+                        <button type="button" onclick="document.getElementById('plot-images-input').click()" class="inline-flex items-center gap-1 text-xs font-bold text-[#0b5b6e] hover:underline cursor-pointer">
+                            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i><span>إضافة صور</span>
+                        </button>
+                    </div>
+                    <input type="file" id="plot-images-input" accept="image/*" multiple class="hidden" onchange="addPlotImages(this)">
+                    <div id="plot-images-preview" class="grid grid-cols-4 gap-2"></div>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closePlotModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl av-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm cursor-pointer">حفظ القطعة تلقائياً</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Bulk WhatsApp Sender -->
+    <div id="bulk-wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="av-gradient h-1 w-full"></div>
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-emerald-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">إرسال عبر واتساب للجميع</h3>
+                        <p class="text-xs text-slate-500">اضغط "إرسال واتساب" بجانب كل اسم لفتح المحادثة مع الرسالة الجاهزة تلقائياً</p>
+                    </div>
+                </div>
+                <button onclick="closeBulkWhatsAppModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-200/60 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Controls & Progress -->
+            <div class="p-4 border-b border-slate-100 bg-slate-50/70 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <select id="bulk-wa-filter" onchange="renderBulkWhatsAppList()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="all">جميع المهتمين (بأرقام هواتف)</option>
+                        <option value="multi">مناطق متعددة فقط</option>
+                        <optgroup label="القطع المحددة" id="bulk-wa-plots-optgroup"></optgroup>
+                    </select>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="copyAllPhones()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-[#0b5b6e] border border-[#0b5b6e]/25 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>نسخ الأرقام الظاهرة</span>
+                        </button>
+                        <button onclick="resetSentStatus()" class="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>إعادة تعيين الإرسال</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-slate-600">تقدم الإرسال</span>
+                        <span class="text-emerald-700" id="bulk-wa-progress-text">0 / 0 (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div id="bulk-wa-progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List -->
+            <div class="p-4 overflow-y-auto flex-1 space-y-2" id="bulk-wa-list"></div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+                <span class="text-xs text-slate-500">يتم حفظ علامة ✓ تم الإرسال تلقائياً لعدم تكرار الإرسال</span>
+                <button onclick="closeBulkWhatsAppModal()" class="px-5 py-2 rounded-xl av-gradient text-white text-sm font-bold transition cursor-pointer">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Custom Confirmation -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#7d2250]/10 text-[#7d2250] flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900">تأكيد الإجراء</h3>
+                <p id="confirm-message" class="text-sm text-slate-500 mt-1">هل أنت متأكد من المتابعة؟</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                <button id="confirm-ok-btn" onclick="executeConfirmAction()" class="flex-1 px-4 py-2.5 rounded-xl bg-[#7d2250] hover:bg-[#64193f] text-white text-sm font-bold cursor-pointer">نعم، تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-[#0b5b6e] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold transition-all">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
+        <span id="toast-text">تم الحفظ تلقائياً بنجاح</span>
+    </div>
+
+    <script src="js/data.js"></script>
+  <!-- Photo viewer -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-slate-900/90 backdrop-blur-sm p-4" onclick="closeLightbox()">
+    <div class="absolute top-0 inset-x-0 flex items-center justify-between px-5 py-4 text-white">
+      <span id="lightbox-title" class="text-sm font-bold"></span>
+      <div class="flex items-center gap-3">
+        <span id="lightbox-counter" class="text-xs font-bold text-white/80" dir="ltr"></span>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer" title="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <button id="lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    <img id="lightbox-img" alt="" onclick="event.stopPropagation()" class="max-w-full max-h-[80vh] rounded-2xl shadow-2xl object-contain">
+    <button id="lightbox-next" onclick="event.stopPropagation(); stepLightbox(1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+  </div>
+
+  <script src="../shared/whatsapp.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="js/plot-images.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-gate.js"></script>
+</body>
+</html>
